@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>100 razones 🤎</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #3e2723, #616161);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Georgia, serif;
+    text-align: center;
+    color: #f5f5f5;
+}
+
+.container {
+    background: rgba(0,0,0,0.4);
+    padding: 40px;
+    border-radius: 20px;
+    width: 85%;
+    max-width: 700px;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+#razon {
+    font-size: 20px;
+    min-height: 60px;
+    transition: opacity 0.4s ease;
+}
+
+button {
+    margin-top: 25px;
+    padding: 12px 28px;
+    font-size: 16px;
+    border: none;
+    border-radius: 25px;
+    background-color: #d7ccc8;
+    color: #3e2723;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    background-color: #bcaaa4;
+}
+
+#contador {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>100 razones por las que amo a Noe 🤎</h1>
+    <div id="razon">Presiona el botón para comenzar...</div>
+    <button id="boton" onclick="manejarClick()">Comenzar 🤎</button>
+    <div id="contador"></div>
+
+    <audio id="musica" loop>
+        <source src="cancion.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+
+let contador = 0;
+let musicaIniciada = false;
+
+//  AQUI ESCRIBE TUS 100 RAZONES
+let razones = [
+"Porque cada dia te pones mas hermosa",
+"Porque tu sonrisa ilumina incluso mis días más difíciles.",
+"Porque tu risa es el sonido que más bonito del mundo.",
+"Porque contigo todo se siente más fácil.",
+"Porque eres mi lugar seguro.",
+"Porque me encanta cada cosita que te hace ser tu.",
+"Porque tus abrazos curan cualquier mal momento.",
+"Porque me entiendes incluso cuando no sé explicarme.",
+"Porque tu mirada me enamora cada dia mas.",
+"Porque me apoyas en cada meta que tengo.",
+"Porque celebras mis logros como si fueran tuyos.",
+"Porque nunca me sueltas cuando más te necesito.",
+"Porque haces que los días simples sean especiales.",
+"Porque tu forma de amar es sincera.",
+"Porque me inspiras a ser mejor cada día.",
+"Porque confías en mí.",
+"Porque me haces sentir importante.",
+"Porque tu corazón es noble.",
+"Porque eres auténtica, la mas real jeje.",
+"Porque tu ternura cambia mi ánimo.",
+"Porque sabes escucharme.",
+"Porque no veo un futuro si no es a tu lado.",
+"Porque haces que quiera construir un futuro contigo.",
+"Porque tu voz me calma.",
+"Porque tus mensajes alegran mi día.",
+"Porque contigo puedo ser yo mismo.",
+"Porque haces que el tiempo pase volando.",
+"Porque contigo no existen los silecios incómodos.",
+"Porque nuestra conexión cada vez es más fuerte.",
+"Porque me haces sentir amado.",
+"Porque me eliges cada día.",
+"Porque eres fuerte incluso cuando no lo notas.",
+"Porque tu inteligencia me impresiona.",
+"Porque tu forma de pensar me encanta.",
+"Porque me haces reír cuando más lo necesito.",
+"Porque tienes una sensibilidad hermosa.",
+"Porque cuidas los detalles.",
+"Porque recuerdas cosas pequeñas que para mí son grandes.",
+"Porque haces que todo tenga sentido.",
+"Porque tu presencia me da tranquilidad.",
+"Porque me das paz.",
+"Porque me motivas a seguir adelante.",
+"Porque crees en mí incluso cuando yo dudo.",
+"Porque eres la mujer mas bella del mundo.",
+"Porque tienes una energía que me atrae.",
+"Porque haces que mi mundo sea mejor.",
+"Porque tu forma de mirar es única.",
+"Porque me haces sentir orgulloso de estar contigo.",
+"Porque contigo aprendí una nueva forma de amar.",
+"Porque eres la mujer mas fuerte que conozco.",
+"Porque tu compañía vale más que cualquier cosa.",
+"Porque me haces sentir suficiente.",
+"Porque me abrazas con el alma.",
+"Porque eres mi alma gemela.",
+"Porque tu constancia es admirable.",
+"Porque eres la persona más dulce que conozco.",
+"Porque tu cariño se nota en todo.",
+"Porque tu forma de hablarme es especial.",
+"Porque sabes cómo animarme.",
+"Porque siempre buscas lo mejor para nosotros.",
+"Porque haces que los problemas pesen menos.",
+"Porque tu honestidad me da confianza.",
+"Porque nunca me haces dudar.",
+"Porque haces que quiera ser mejor pareja.",
+"Porque me pierdo en tus hermosas pequitas.",
+"Porque haces que el amor se sienta sencillo.",
+"Porque me das estabilidad emocional.",
+"Porque tu forma de reír es contagiosa.",
+"Porque contigo me siento completo.",
+"Porque sabes cuándo necesito un abrazo.",
+"Porque me haces sentir en casa.",
+"Porque no te importa solo el dinero.",
+"Porque eres constante.",
+"Porque siento que nuestras almas siempre estuvieron conectadas.",
+"Porque haces que cada momento sea único.",
+"Porque nuestros objetivos son muy parecidos.",
+"Porque tu presencia me da seguridad.",
+"Porque me haces sentir valorado.",
+"Porque me nace compartir todo lo que tengo contigo.",
+"Porque me incluyes en tu vida.",
+"Porque eres super tierna y super ruda a la vez.",
+"Porque para mi siempre vas primero.",
+"Porque quiero crecer contigo.",
+"Porque tu amor es estable.",
+"Porque contigo aprendí lo que es la calma.",
+"Porque tu sonrisa cambia mi humor al instante.",
+"Porque tu abrazo es mi refugio.",
+"Porque siempre intentas entenderme.",
+"Porque tu amor no es complicado.",
+"Porque haces que quiera esforzarme más.",
+"Porque en tu mirada veo todo nuestro futuro.",
+"Porque me haces sentir que pertenezco a tu mundo.",
+"Porque eres mi tranquilidad en medio del caos.",
+"Porque contigo todo se siente real.",
+"Porque a tu lado me siento vivo.",
+"Porque haces que me sienta el hombre mas afortunado del mundo.",
+"Porque cada día contigo es un regalo.",
+"Porque me haces creer en un nosotros.",
+"Porque tu corazón combina con el mío.",
+"Porque eres la niña de mis ojos",
+"Porque simplemente eres tú."
+];
+
+// Función principal del botón
+function manejarClick() {
+
+    if (!musicaIniciada) {
+        let musica = document.getElementById("musica");
+        musica.volume = 0.3;
+        musica.play();
+        musicaIniciada = true;
+    }
+
+    if (contador >= razones.length) {
+        document.getElementById("razon").innerText =
+        "Y aun así… nunca terminaría de escribir todas las razones por las que te amo 🤎";
+
+        document.getElementById("contador").innerText =
+        razones.length + " / " + razones.length;
+
+        document.getElementById("boton").style.display = "none";
+        return;
+    }
+
+    let texto = document.getElementById("razon");
+    texto.style.opacity = 0;
+
+    setTimeout(() => {
+        texto.innerText = razones[contador];
+        texto.style.opacity = 1;
+    }, 200);
+
+    contador++;
+
+    document.getElementById("contador").innerText =
+    contador + " / " + razones.length;
+
+    if (contador === 1) {
+        document.getElementById("boton").innerText =
+        "Siguiente razón 🤎";
+    }
+
+    if (contador === razones.length) {
+        document.getElementById("boton").innerText =
+        "Final 🤎";
+    }
+}
+function crearParticula() {
+    const particula = document.createElement("div");
+    particula.style.position = "fixed";
+    particula.style.width = "4px";
+    particula.style.height = "4px";
+    particula.style.background = "#d7ccc8";
+    particula.style.borderRadius = "50%";
+    particula.style.left = Math.random() * 100 + "vw";
+    particula.style.top = "100vh";
+    particula.style.opacity = 0.6;
+    particula.style.transition = "transform 5s linear, opacity 5s linear";
+
+    document.body.appendChild(particula);
+
+    setTimeout(() => {
+        particula.style.transform = "translateY(-110vh)";
+        particula.style.opacity = 0;
+    }, 100);
+
+    setTimeout(() => {
+        particula.remove();
+    }, 5000);
+}
+
+setInterval(crearParticula, 300);
+</script>
+
+</body>
+</html>
